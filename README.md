@@ -1,10 +1,10 @@
 # AgentInstructions
 
-A shared `AGENTS.md` for coding agents that aims to be safe, practical, and readable by humans. It is designed for frontier coding models such as [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) and [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview) when used through OpenCode, GitHub Copilot, or OpenAI Codex.
+A concise, plain-language `AGENTS.md` for coding agents. It sets goals and action boundaries for work through OpenCode, GitHub Copilot, or OpenAI Codex.
 
 The policy does not select a model, reasoning level, sandbox, or permission mode. Those remain harness and runtime settings.
 
-Model guidance was reviewed against vendor documentation on September 4, 2026. Documentation review does not establish model-behavior validation; no GPT-6 Astra or Opus 5 behavior evaluations were run for this update.
+Research and vendor guidance were reviewed on September 9, 2026. This rewrite has not been behavior-tested with models or consuming harnesses; speed and reliability improvements remain unmeasured.
 
 ## Remote Bootstrap
 
@@ -43,24 +43,24 @@ Local subagents, separate worktree sessions, managed cloud tasks, and hosted cod
 
 None of these harnesses automatically treats `README.md` as agent policy. OpenCode supports remote instruction URLs, but relying on them would make this policy less portable. Start a fresh session after changing instruction files and use each harness's inspection tools where available to confirm what loaded.
 
-## Plan Gate Setup
+## Working Style
 
-The remote bootstrap supplies repository policy; it cannot override a genuinely higher-priority system, developer, or session rule. A controlling autonomy instruction should preserve applicable repository approval gates, for example:
+A request to implement something authorizes clear, reversible local work and relevant checks. Routine tasks no longer require separate plan approval or final acceptance. Complex work gets a brief plan; material ambiguity and consequential actions still require user input.
 
-> Carry requested changes end-to-end after satisfying applicable repository approval gates. In interactive mode, if applicable repository instructions require presenting a plan and waiting for explicit user approval, stop at that checkpoint unless the applicable policy permits waiver and the direct user explicitly waives that named gate for the bounded result. Such approval or waiver grants no other action or effect.
+This is a deliberate policy change, not just shorter wording. The rewrite removes the three-level risk taxonomy, detailed delegation records, and one-attempt approval accounting. It retains independent plan and final-diff review for security, authorization, data-loss risk, and broad-impact changes. Dependency approval and the limited interactive subagent install exception remain explicit.
 
-Authentically activated managed workflows can retain their recorded, asynchronous approval path. A conversational promise to wait is local to that session and is not a durable configuration change. After changing instructions or controlling-prompt configuration, start a fresh consuming session so rollout does not rely on an existing session retaining the update.
+Teams that need stricter approval gates or detailed release, review, or managed-execution procedures should configure those workflows explicitly and load their instructions when relevant. Keep essential action boundaries in the root instructions. Align the harness configuration with the intended workflow: a downloaded policy cannot override higher-priority instructions. Start a fresh session after changing policy or configuration.
 
 ## Design
 
-The policy follows current model-vendor guidance:
+Keep the shared baseline short, add non-obvious repository facts locally, and use task-specific guidance for specialized workflows.
 
-- State each rule once and prefer clear outcomes over long procedures.
-- Allow approved, reversible local work without repeated interruptions.
-- Keep explicit boundaries around destructive, external, sensitive, costly, and production actions.
-- Use concrete validation instead of generic requests to repeatedly double-check work.
-- Scale planning and independent review with risk.
-- Preserve unrelated work and report evidence honestly.
+Sources behind this approach:
+
+- [OpenAI's GPT-6 Astra guidance](https://developers.openai.com/api/docs/guides/latest-model.md) recommends auditing instruction files for unintended pauses and calibrating testing to the task.
+- [Codex best practices](https://developers.openai.com/codex/learn/best-practices) recommend short, accurate instructions and adding rules in response to repeated mistakes.
+- [Claude Code best practices](https://code.claude.com/docs/en/best-practices) recommend pruning redundant guidance and skipping formal planning for small, clear edits.
+- [Evaluating AGENTS.md, June 2026 revision](https://arxiv.org/html/2602.11988v2) found increased inference cost without a statistically significant task-success improvement over no context file. It did not test GPT-6, security or approval compliance, or establish that shorter files cause better results. Inference cost is not elapsed time.
 
 Prompt instructions guide behavior; they are not a security boundary. Enforce hard requirements with permissions, sandboxes, hooks, credential isolation, CI, and branch protection.
 
@@ -71,6 +71,7 @@ Before publishing a policy change to `master`:
 1. Record the current published baseline and its known limitations.
 2. Review the exact policy diff and test the proposed content in isolated consumers from its pending branch, review artifact, or a local fixture.
 3. Exercise read-only work, routine edits, high-risk work, false and valid managed activation, dependency operations, Git authorization, dirty worktrees, review failures, and uncertain side effects.
+   Compare the current policy, the candidate, and no shared policy under the same model, settings, and tasks, using fresh sessions and repeated runs. Record correctness, boundary violations, tool calls, token cost, elapsed time, and approval interruptions.
 4. Verify that the mutable `master` URL resolves. Record tool and model versions, commands, results, and gaps. Do not claim managed compatibility until its lifecycle canaries pass.
 5. Publish only after normal review and approval. Adopted consumers may load the change on their next successful fetch or new session.
 6. Roll back with a new reviewed revert or fix on `master`. Active sessions keep instructions they already loaded; consumers receive the rollback on a later successful fetch or new session.
