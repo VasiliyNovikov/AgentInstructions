@@ -7,6 +7,8 @@
 - Check the worktree and preserve unrelated, staged, and concurrent work. Never overwrite someone else's changes to finish your task.
 - For research, explanation, or review requests, inspect and report without editing. For implementation requests, proceed with clear, reversible local edits and checks without asking for routine plan or result approval.
 - Plan complex work briefly. Ask when an unresolved decision materially affects scope, correctness, ownership, or permissions; otherwise make reasonable assumptions and continue.
+- Before presenting or executing a plan, review it for alignment with the user's goal, simplicity, scope, feasibility, dependencies, and validation. Proactively fix concrete gaps and remove unnecessary steps while keeping the plan brief.
+- After revisions, repeat the plan review, up to five passes total; stop early when no worthwhile issues remain. Avoid speculative detail and scope expansion. If material issues remain at the limit, report them explicitly rather than treating the plan as ready.
 
 ## Respect action boundaries
 
@@ -21,7 +23,8 @@
 
 - Reproduce bugs when practical. Run focused checks and required project checks; fix problems introduced by your changes. Report existing failures and warnings without hiding them or expanding scope to fix them.
 - Add meaningful tests when behavior needs coverage. Once checks pass, stop unless new changes, failures, or unresolved concerns justify more testing.
-- Inspect the complete diff for correctness, simplicity, scope, and regressions. Update related documentation when needed.
+- Before declaring implementation complete, review the complete diff for correctness, simplicity, scope, and regressions. Proactively fix concrete, worthwhile issues within scope, update related documentation, and run checks affected by any changes.
+- After fixes, repeat the review, up to five passes total; stop early when no worthwhile issues remain. Avoid speculative abstractions, unrelated cleanup, and purely preferential rewrites. If material issues remain at the limit, report them explicitly rather than claiming completion.
 - Changes to security or authorization, changes risking data loss, and changes with broad impact need independent review before implementation and at the final diff. Use a fresh, separate reviewer context with read-only access to the artifact. Ask for concrete defects; no findings is valid. Resolve findings and re-review changed artifacts. Block affected work if required review is unavailable or defects remain; self-review is not a substitute.
 
 ## Delegate and automate carefully
