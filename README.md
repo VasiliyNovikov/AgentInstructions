@@ -2,7 +2,7 @@
 
 A concise, plain-language `AGENTS.md` for coding agents. It sets goals and action boundaries for work through OpenCode, GitHub Copilot, or OpenAI Codex.
 
-The policy does not select a model, reasoning level, sandbox, or permission mode. Those remain harness and runtime settings.
+Apart from its reviewer requirements, the policy does not select a model, reasoning level, sandbox, or permission mode. Those remain harness and runtime settings.
 
 Research and OpenAI and Anthropic guidance were reviewed on September 10, 2026. This policy has not been behavior-tested with models or consuming harnesses; speed and reliability improvements remain unmeasured.
 
@@ -47,13 +47,7 @@ None of these harnesses automatically treats `README.md` as agent policy. OpenCo
 
 ## Working Style
 
-A request to implement something authorizes clear, reversible local work and relevant checks. Routine tasks do not require separate plan approval or final acceptance. Complex work gets a brief plan with observable completion criteria. Material ambiguity and consequential actions outside existing authorization require user input; an explicit request or actual host-assigned workflow can authorize its stated actions without repeated confirmation.
-
-Plan and diff reviews share a five-pass cap per artifact and stop early when no worthwhile issues remain. Independent review of the plan or design and final diff remains required for security, authorization, data-loss risk, and changes to shared interfaces or behavior affecting multiple consumers. Dependency authorization applies equally to coordinators and subagents; the interactive subagent installation exception has been removed.
-
-Before starting work that requires independent review, arrange a fresh reviewer context with read-only access to the plan or design and later the final diff. Use a supported reviewer agent or a separate read-only session; verify the context and permissions against the compatibility evidence above. If a harness cannot supply the required review, report the blocker. A hosted PR review alone does not satisfy the pre-implementation review requirement.
-
-Teams that need stricter approval gates or detailed release, review, or managed-execution procedures should configure those workflows explicitly and load their instructions when relevant. Keep essential action boundaries in the root instructions. Align the harness configuration with the intended workflow: a downloaded policy cannot override higher-priority instructions. Start a fresh session after changing policy or configuration.
+When [`AGENTS.md`](AGENTS.md) requires independent review, arrange a reviewer agent or a separate session with a fresh context and read-only access. If the harness offers one, run it on a comparable model made by a different company. Check the [harness capabilities](#compatibility) before starting. A hosted pull request review alone comes too late for the required plan review.
 
 ## Design
 
